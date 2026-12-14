@@ -1,0 +1,316 @@
+:root {
+  color: #1c2430;
+  background: #e7edf2;
+  font-family: "Segoe UI", "Helvetica Neue", sans-serif;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  height: 100%;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.app {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  min-width: 1100px;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 16px;
+  background: #152433;
+  color: #f4f7fb;
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand strong {
+  font-size: 16px;
+  letter-spacing: 0.01em;
+}
+
+.brand span {
+  color: #b7c4d2;
+  font-size: 12px;
+}
+
+.toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.toolbar button,
+.units button {
+  background: #24384c;
+  color: #f4f7fb;
+  border: 1px solid #3a5168;
+  border-radius: 6px;
+  padding: 6px 10px;
+}
+
+.toolbar button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #e6eef6;
+}
+
+.units {
+  display: flex;
+  gap: 0;
+}
+
+.units button.active,
+.panel button.active {
+  background: #d4892a;
+  border-color: #d4892a;
+  color: #1c2430;
+}
+
+.workspace {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 280px 1fr 280px;
+  min-height: 0;
+}
+
+.panel {
+  background: #f7f8fa;
+  border-right: 1px solid #d5dde6;
+  overflow: auto;
+  padding: 12px;
+}
+
+.panel.right {
+  border-right: 0;
+  border-left: 1px solid #d5dde6;
+}
+
+.panel h2 {
+  margin: 12px 0 8px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #5c6b7c;
+}
+
+.panel h3 {
+  margin: 8px 0;
+  font-size: 13px;
+}
+
+.add-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.add-grid button,
+.panel button,
+.preset-row button,
+.face-grid button {
+  background: #fff;
+  border: 1px solid #d0d8e2;
+  border-radius: 6px;
+  padding: 6px 8px;
+  color: #1c2430;
+}
+
+.primary {
+  background: #1f4e79 !important;
+  color: #fff !important;
+  border-color: #1f4e79 !important;
+  width: 100%;
+  margin-top: 6px;
+}
+
+.muted {
+  color: #667484;
+  font-size: 12px;
+}
+
+.scene-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 180px;
+  overflow: auto;
+}
+
+.scene-list button {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  text-align: left;
+}
+
+.scene-list small {
+  color: #6b7886;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-bottom: 8px;
+}
+
+.field span {
+  font-size: 12px;
+  color: #4d5b6a;
+}
+
+.field input,
+.field select {
+  border: 1px solid #cfd7e1;
+  border-radius: 6px;
+  padding: 5px 6px;
+  background: #fff;
+  width: 100%;
+}
+
+.dim-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.dim-row input {
+  width: 64px;
+}
+
+.dim-row em {
+  font-style: normal;
+  color: #667484;
+  font-size: 12px;
+}
+
+.preset-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 6px 0;
+}
+
+.viewport {
+  position: relative;
+  min-width: 0;
+  background: #c9d3de;
+}
+
+.viewport canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hint {
+  position: absolute;
+  left: 12px;
+  bottom: 10px;
+  background: rgba(21, 36, 51, 0.72);
+  color: #f4f7fb;
+  padding: 5px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  pointer-events: none;
+}
+
+.library {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.library li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px;
+  align-items: start;
+}
+
+.thumb {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  gap: 8px;
+  align-items: center;
+  text-align: left;
+  width: 100%;
+}
+
+.thumb img {
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 4px;
+  background: #e6ebf0;
+}
+
+.thumb span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+}
+
+.icon {
+  padding: 4px 8px !important;
+}
+
+.face-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+}
+
+.loading {
+  height: 100%;
+  display: grid;
+  place-items: center;
+  color: #415062;
+}
+
+.chain {
+  margin-top: 8px;
+  padding-top: 4px;
+  border-top: 1px solid #e2e8ef;
+}
